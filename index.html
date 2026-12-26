@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Molar &amp; Marigold | Dental clinic</title>
+  <meta name="description" content="Sample dental clinic website: treatments, prices, hours and appointment requests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="sample-note">Sample website. Molar &amp; Marigold is an invented clinic.</p>
+
+  <!-- 1. YELLOW TOP: header and opening message -->
+  <div class="sun">
+    <header>
+      <a class="logo" href="#home">Molar &amp; Marigold</a>
+      <nav aria-label="Main">
+        <a href="#treatments">Treatments</a>
+        <a href="#first-visit">First visit</a>
+        <a href="#request">Hours</a>
+      </nav>
+    </header>
+    <section class="hero" id="home">
+      <h1>Know the price before you open wide.</h1>
+      <div class="hero-side">
+        <p>Everyday dental care with every price on this page, and a dentist who shows you what they see.</p>
+        <a class="button" href="#request">Request an appointment</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1600&h=800&fit=crop&q=75&auto=format" width="1600" height="800" alt="Close-up of a smiling person fitting a clear aligner, on a yellow background" fetchpriority="high">
+    </section>
+  </div>
+
+  <main>
+    <!-- 2. TREATMENTS: "Request" fills in the form below -->
+    <section class="treatments" id="treatments">
+      <h2>Treatments and prices</h2>
+      <ul>
+        <li>
+          <div><h3>Check-up</h3><p>Exam and a written treatment plan</p></div>
+          <span class="mins">30 min</span>
+          <span class="cost">$40</span>
+          <a class="pick" href="#request" data-treatment="Check-up" aria-label="Request Check-up">Request</a>
+        </li>
+        <li>
+          <div><h3>Cleaning</h3><p>Scale and polish by a hygienist</p></div>
+          <span class="mins">45 min</span>
+          <span class="cost">$60</span>
+          <a class="pick" href="#request" data-treatment="Cleaning" aria-label="Request Cleaning">Request</a>
+        </li>
+        <li>
+          <div><h3>Filling</h3><p>Tooth-coloured, one tooth</p></div>
+          <span class="mins">45 min</span>
+          <span class="cost">from $85</span>
+          <a class="pick" href="#request" data-treatment="Filling" aria-label="Request Filling">Request</a>
+        </li>
+        <li>
+          <div><h3>Whitening</h3><p>Trays made for you to use at home</p></div>
+          <span class="mins">2 visits</span>
+          <span class="cost">$220</span>
+          <a class="pick" href="#request" data-treatment="Whitening" aria-label="Request Whitening">Request</a>
+        </li>
+        <li>
+          <div><h3>Clear aligners</h3><p>Scan and first planning visit</p></div>
+          <span class="mins">60 min</span>
+          <span class="cost">$90</span>
+          <a class="pick" href="#request" data-treatment="Clear aligners" aria-label="Request Clear aligners">Request</a>
+        </li>
+        <li>
+          <div><h3>Toothache</h3><p>Tell us today and we'll look for the first free chair</p></div>
+          <span class="mins">30 min</span>
+          <span class="cost">$50</span>
+          <a class="pick" href="#request" data-treatment="Toothache" aria-label="Request Toothache">Request</a>
+        </li>
+      </ul>
+      <p class="small">If your treatment needs more than this, you'll get the new price in writing first.</p>
+    </section>
+
+    <!-- 3. FIRST VISIT: three steps in order -->
+    <section class="visit" id="first-visit">
+      <h2>Your first visit</h2>
+      <ol>
+        <li>
+          <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=640&h=480&fit=crop&q=75&auto=format" width="640" height="480" alt="Treatment room with an orange dental chair" loading="lazy">
+          <h3>Settle in</h3>
+          <p>Arrive ten minutes early. We go through your health form and anything that worries you.</p>
+        </li>
+        <li>
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=640&h=480&fit=crop&q=75&auto=format" width="640" height="480" alt="Dentist pointing at an X-ray on a screen for a seated patient" loading="lazy">
+          <h3>See what we see</h3>
+          <p>We check your teeth and put the X-ray on the screen, so you can follow along.</p>
+        </li>
+        <li>
+          <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=640&h=480&fit=crop&q=75&auto=format" width="640" height="480" alt="Bamboo toothbrushes in a glass jar beside a green sprig" loading="lazy">
+          <h3>Leave with a plan</h3>
+          <p>You get the options and prices in writing. Nothing is booked until you say so.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. REQUEST FORM. The logic is in script.js -->
+    <section class="request" id="request">
+      <div class="panel">
+        <form id="request-form" novalidate>
+          <h2>Request an appointment</h2>
+          <div class="field">
+            <label for="treatment">Treatment</label>
+            <select id="treatment" name="treatment">
+            <option>Check-up</option>
+            <option>Cleaning</option>
+            <option>Filling</option>
+            <option>Whitening</option>
+            <option>Clear aligners</option>
+            <option>Toothache</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="day">Preferred day</label>
+            <input type="date" id="day" name="day" required aria-describedby="day-error">
+            <p class="error" id="day-error"></p>
+          </div>
+          <fieldset class="field">
+            <legend>Time of day</legend>
+            <label class="choice"><input type="radio" name="part" value="morning" checked> Morning</label>
+            <label class="choice"><input type="radio" name="part" value="afternoon"> Afternoon</label>
+            <p class="hint" id="part-hint" aria-live="polite"></p>
+          </fieldset>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="error" id="email-error"></p>
+          </div>
+          <button class="button" type="submit">Send request</button>
+        </form>
+        <div id="done" tabindex="-1" hidden>
+          <h2 id="done-title"></h2>
+          <p id="done-text"></p>
+          <p>This is a sample website, so nothing was sent.</p>
+          <button class="button" type="button" id="again">Make another request</button>
+        </div>
+      </div>
+      <div class="hours">
+        <h2>Hours</h2>
+        <dl>
+          <div><dt>Monday to Friday</dt><dd>08:00 to 18:00</dd></div>
+          <div><dt>Saturday</dt><dd>09:00 to 13:00</dd></div>
+          <div><dt>Sunday</dt><dd>Closed</dd></div>
+        </dl>
+        <p>Nervous about dentists? Tell us when you arrive and we'll take it slowly.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="logo">Molar &amp; Marigold</p>
+    <p>Sample website by Mahmoud Mostafa. Photos from Unsplash.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
